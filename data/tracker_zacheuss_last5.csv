@@ -1,0 +1,6 @@
+player_name,match_date,match_time,game_mode,map,result,team_score,opponent_score,rounds,acs,kills,deaths,assists,kill_death_diff,kd_ratio,damage_delta,adr,headshot_pct,kast_pct,first_kills,first_deaths,multikills,match_duration
+Zacheuss#uwu,2026-12-13,19:22,Competitive,Summit,Win,13,0,13,163,9,5,6,4,1.8,33,107.8,10,100,1,1,0,24m 30s
+Zacheuss#uwu,2026-12-13,18:49,Competitive,Corrode,Loss,6,13,19,158,10,18,3,-8,0.6,-65,110.2,16,68,3,8,0,30m 01s
+Zacheuss#uwu,2026-12-13,12:43,Competitive,Bind,Win,16,14,30,244,23,24,8,-1,1.0,-29,142.2,7,63,5,6,4,52m 27s
+Zacheuss#uwu,2026-12-13,00:43,Competitive,Sunset,Win,13,5,18,199,11,10,9,1,1.1,22,129.2,10,89,1,0,0,31m 21s
+Zacheuss#uwu,2026-12-13,00:07,Competitive,Bind,Loss,5,13,18,355,22,16,7,6,1.4,45,206.1,13,94,6,3,2,33m 28s

@@ -1,0 +1,8 @@
+canonical_variable,vct_duckdb_field_or_formula,tracker_gg_field_or_formula,use,notes
+acs,acs_all,acs,Combat,Direct
+adr,adr_all,adr,Combat,Direct
+kast_pct,kast_all,kast_pct,Team contribution,"Percentage points, 0–100"
+opening_diff,fk_all - fd_all,first_kills - first_deaths,Opening impact,Derived
+deaths,deaths_all,deaths,Survivability,Reverse direction
+kills,kills_all,kills,Supporting variable,Not in current rating formula
+assists,assists_all,assists,Supporting variable,Not in current rating formula
