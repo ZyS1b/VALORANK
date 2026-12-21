@@ -1,62 +1,54 @@
-# VALORANK — Full Project
+# VALORANK — Proposal-Aligned Notebook Project
 
-## Overview
-VALORANK is a research prototype that calculates a 0–1 player-performance score and trains two regression models to estimate that score. The VCT DuckDB file remains the primary training/reference dataset. Tracker.gg records are used only for separate personal testing.
+## Main deliverable
 
-## Quick start
-1. Extract the project ZIP.
-2. Open a terminal in the extracted `VALORANK_Full_Project` folder.
-3. Create and activate a virtual environment (recommended).
-4. Install dependencies:
+`VALORANK.ipynb` contains the complete project logic. There are no project-specific Python script files. Data loading, DuckDB inspection, variable harmonization, preprocessing, training, evaluation, Matplotlib visualization, model saving, and Tracker.gg testing are all implemented in notebook cells with explanatory Markdown sections.
 
-   `pip install -r requirements.txt`
+## Project structure
 
-5. Open `VALORANK.ipynb` in Jupyter.
-6. Run the setup cells, inspect the DuckDB schema, then run **Part A — Model Training**.
-7. Run **Part B — Personal Account Testing**.
+- `VALORANK.ipynb` — complete executable project and research explanation.
+- `data/vct_reference.duckdb` — primary professional VCT dataset.
+- `data/tracker_matches.csv` — five manually collected Tracker.gg matches.
+- `data/tracker_matches.csv` — template for collecting additional matches.
+- `data/variable_mapping.csv` — source-to-canonical variable mapping.
+- `requirements.txt` — required Python packages.
+- `DATA_DICTIONARY.md`, `DEFENSE_GUIDE.md`, `SQL_REFERENCE.md` — supplementary research documentation.
 
-## Training and testing are separate
-- `python train_model.py` reads `data/vct_reference.duckdb`, performs an 80/20 split, evaluates Linear Regression and Decision Tree Regression, and saves model artifacts in `models/`.
-- `python test_player.py --input data/tracker_zacheuss_last5.csv --output outputs/zacheuss_last5_results.csv` loads the saved models and scores Tracker.gg CSV records. It does not train or update models.
+## Research target and algorithms
 
-Run training again only when the reference dataset, model design, or scoring formula changes.
+The dependent variable is the existing VCT `rating_all` field. The predictors are ACS, ADR, kills, deaths, assists, KAST percentage, headshot percentage, and opening differential (first kills minus first deaths). The notebook trains a mean baseline, Linear Regression, and Decision Tree Regression using the same held-out split.
 
-## Source variable harmonization
-| Canonical variable | VCT DuckDB | Tracker.gg |
-|---|---|---|
-| ACS | `acs_all` | `acs` |
-| ADR | `adr_all` | `adr` |
-| KAST | `kast_all` | `kast_pct` |
-| First kills | `fk_all` | `first_kills` |
-| First deaths | `fd_all` | `first_deaths` |
-| Deaths | `deaths_all` | `deaths` |
-| Kills | `kills_all` | `kills` |
-| Assists | `assists_all` | `assists` |
+Tracker.gg records are not used to train the models. They are harmonized to the same predictor schema and used for inference only. Since Tracker.gg does not supply the VCT `rating_all` value as ground truth, personal match predictions cannot be evaluated using supervised error metrics without a trusted target.
 
-## VALORANK dimensions
-- Combat: mean of ACS and ADR percentile scores.
-- Team contribution: KAST percentile.
-- Opening impact: percentile of first kills minus first deaths.
-- Survivability: reverse percentile of deaths (fewer deaths score higher).
-- Equal weights: 25% per dimension.
+## Setup and execution
 
-KAST must be entered as percentage points (72.5 means 72.5, not 0.725).
+1. Extract the ZIP while preserving its folder structure.
+2. Open a terminal in the extracted project folder.
+3. Install dependencies:
 
-## Why the objective dimension was removed
-The supplied Tracker.gg scoreboard does not expose plants and defuses. To keep training and testing on a consistent shared feature schema, the current version uses four dimensions available in both sources. Do not infer or fill objective statistics that are not shown.
+   ```bash
+   pip install -r requirements.txt
+   ```
 
-## Important research limitations
-1. VCT is professional play, not a ranked reference population.
-2. The personal test result is relative to the professional VCT reference distribution, not a ranked percentile.
-3. Match-level first-kill/death counts and deaths depend on match length and opportunity.
-4. The models learn to reproduce the custom VALORANK formula. High R² does not validate the formula as a true skill measure.
-5. The five supplied Tracker.gg records were manually transcribed from screenshots. The CSV is a demonstration/testing sample, not a representative ranked dataset.
+4. Start Jupyter:
 
-## Files
-- `data/vct_reference.duckdb`: original DuckDB reference dataset.
-- `data/tracker_zacheuss_last5.csv`: five match sample.
-- `data/tracker_matches_template.csv`: template for more match records.
-- `src/valorank_core.py`: shared processing and scoring functions.
-- `train_model.py`: training workflow.
-- `test_player.py`: testing workflow.
-- `VALORANK.ipynb`: guided project notebook.
+   ```bash
+   jupyter notebook
+   ```
+
+5. Open `VALORANK.ipynb` and choose **Kernel → Restart & Run All**.
+
+The notebook creates `models/` and `outputs/` when run. Matplotlib figures are saved under `outputs/figures/`.
+
+## Tracker.gg testing
+
+The notebook reads `data/tracker_matches.csv` in Part B. To test more matches, add one row per player-map record to `data/tracker_matches.csv` (or a copy of it), then update `TRACKER_PATH` in Section 16 of the notebook. Required inputs: `acs`, `adr`, `kills`, `deaths`, `assists`, `kast_pct`, `headshot_pct`, `first_kills`, and `first_deaths`. Enter percentage fields in percentage points (e.g. 72.5, not 0.725). Never enter Riot passwords, session cookies, or authentication tokens.
+
+## Important interpretation
+
+A prediction on a Tracker.gg ranked record is an estimated value on the VCT-trained rating scale. It is not an official Tracker.gg rating and does not establish validated ranked-player accuracy. The professional and ranked populations may differ substantially.
+
+
+## Personal Tracker.gg testing input
+
+Use the single editable file `data/tracker_matches.csv`. Append or replace rows in this file for new tests; keep its filename and required column names unchanged. The notebook reads this same path each time, so no code edits are needed. Each row represents one player on one map.

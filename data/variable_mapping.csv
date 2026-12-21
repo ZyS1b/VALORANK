@@ -1,8 +1,11 @@
-canonical_variable,vct_duckdb_field_or_formula,tracker_gg_field_or_formula,use,notes
-acs,acs_all,acs,Combat,Direct
-adr,adr_all,adr,Combat,Direct
-kast_pct,kast_all,kast_pct,Team contribution,"Percentage points, 0–100"
-opening_diff,fk_all - fd_all,first_kills - first_deaths,Opening impact,Derived
-deaths,deaths_all,deaths,Survivability,Reverse direction
-kills,kills_all,kills,Supporting variable,Not in current rating formula
-assists,assists_all,assists,Supporting variable,Not in current rating formula
+canonical_variable,role,vct_duckdb_field,tracker_gg_field,unit_or_derivation
+acs,predictor,acs_all,acs,combat score points
+adr,predictor,adr_all,adr,damage per round
+kills,predictor,kills_all,kills,map total
+
+deaths,predictor,deaths_all,deaths,map total
+assists,predictor,assists_all,assists,map total
+kast_pct,predictor,kast_all,kast_pct,percentage points 0-100
+headshot_pct,predictor,hs_pct_all,headshot_pct,percentage points 0-100
+opening_diff,predictor derived,fk_all and fd_all,first_kills and first_deaths,first kills minus first deaths
+rating,target y,rating_all,not supplied as ground truth,existing VCT player rating

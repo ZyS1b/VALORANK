@@ -1,0 +1,63 @@
+{
+  "research_target": "existing VCT rating_all",
+  "duckdb_file": "vct_reference.duckdb",
+  "selected_table": "player_map",
+  "features": [
+    "acs",
+    "adr",
+    "kills",
+    "deaths",
+    "assists",
+    "kast_pct",
+    "headshot_pct",
+    "opening_diff"
+  ],
+  "target": "rating",
+  "split_method": "GroupShuffleSplit by player_id",
+  "group_column": "player_id",
+  "test_size": 0.2,
+  "random_state": 42,
+  "training_rows": 53205,
+  "testing_rows": 12441,
+  "cleaning_summary": [
+    {
+      "stage": "Raw records",
+      "records": 74369
+    },
+    {
+      "stage": "After target-missing removal",
+      "records": 65646
+    },
+    {
+      "stage": "After range checks and exact deduplication",
+      "records": 65646
+    }
+  ],
+  "metrics": [
+    {
+      "Model": "Linear Regression",
+      "MAE": 0.0652274956612719,
+      "MSE": 0.006877543263432602,
+      "RMSE": 0.08293095479634008,
+      "R2": 0.937663022568086
+    },
+    {
+      "Model": "Decision Tree Regression",
+      "MAE": 0.0923059696158031,
+      "MSE": 0.013389823381489224,
+      "RMSE": 0.11571440438203545,
+      "R2": 0.8786367332086229
+    },
+    {
+      "Model": "Mean baseline",
+      "MAE": 0.26283564816687516,
+      "MSE": 0.11040777054208531,
+      "RMSE": 0.33227664760269465,
+      "R2": -0.0007187795071532666
+    }
+  ],
+  "python_version": "3.14.5",
+  "pandas_version": "3.0.0",
+  "sklearn_version": "1.9.0",
+  "duckdb_version": "2.0.1"
+}
