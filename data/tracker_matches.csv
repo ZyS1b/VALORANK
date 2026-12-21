@@ -1,6 +1,7 @@
-player_name,match_date,match_time,game_mode,map,result,team_score,opponent_score,rounds,acs,kills,deaths,assists,kill_death_diff,kd_ratio,damage_delta,adr,headshot_pct,kast_pct,first_kills,first_deaths,multikills,match_duration
-Zacheuss#uwu,2026-12-13,19:22,Competitive,Summit,Win,13,0,13,163,9,5,6,4,1.8,33,107.8,10,100,1,1,0,24m 30s
-Zacheuss#uwu,2026-12-13,18:49,Competitive,Corrode,Loss,6,13,19,158,10,18,3,-8,0.6,-65,110.2,16,68,3,8,0,30m 01s
-Zacheuss#uwu,2026-12-13,12:43,Competitive,Bind,Win,16,14,30,244,23,24,8,-1,1.0,-29,142.2,7,63,5,6,4,52m 27s
-Zacheuss#uwu,2026-12-13,00:43,Competitive,Sunset,Win,13,5,18,199,11,10,9,1,1.1,22,129.2,10,89,1,0,0,31m 21s
-Zacheuss#uwu,2026-12-13,00:07,Competitive,Bind,Loss,5,13,18,355,22,16,7,6,1.4,45,206.1,13,94,6,3,2,33m 28s
+index,player_name,match_date,match_time,game_mode,map,result,team_score,opponent_score,rounds,acs,kills,deaths,assists,kill_death_diff,kd_ratio,adr,headshot_pct,kast_pct,first_kills,first_deaths,multikills,match_duration
+0,Zacheuss#uwu,2026-12-13,19:22,Competitive,Summit,Win,13,0,13,163,9,5,6,4,1.8,107.8,10,100,1,1,0,24m 30s
+1,Zacheuss#uwu,2026-12-13,18:49,Competitive,Corrode,Loss,6,13,19,158,10,18,3,-8,0.56,110.2,16,68,3,8,0,30m 01s
+2,scythe#2188,2026-12-19,07:54,Competitive,Abyss,Win,13,3,16,193,12,9,6,3,1.33,136.2,38,88,0,1,1,22m 12s
+3,scythe#2188,2026-12-19,08:22,Competitive,Corrode,Loss,10,13,23,221,16,15,15,1,1.07,145.3,38,87,2,0,2,35m 15s
+4,riku#lwky,2026-12-20,00:21,Competitive,Sunset,Win,13,10,23,277,22,13,11,9,1.69,193.3,28,87,0,0,4,39m 27s
+5,riku#lwky,2026-12-20,22:00,Competitive,Bind,Win,13,4,17,274,15,13,4,2,1.15,211.1,19,71,1,2,0,24m 06s
